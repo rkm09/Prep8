@@ -9,8 +9,66 @@ public class FriendRequests2076 {
         System.out.println(Arrays.toString(friendRequests(5, restrictions, requests)));
     }
 
+//    union find; time: (n + q.m.alpha(n)), space: O(n)
     public static boolean[] friendRequests(int n, int[][] restrictions, int[][] requests) {
+        int len = requests.length;
+        boolean[] res = new boolean[len];
+        UnionFind dsu = new UnionFind(n);
+        for (int i = 0; i < len; i++) {
+            int[] req = requests[i];
+            int px = dsu.find(req[0]);
+            int py = dsu.find(req[1]);
+            if (px != py) {
+                boolean check = true;
+                for (int[] restrict : restrictions) {
+                    int pu = dsu.find(restrict[0]);
+                    int pv = dsu.find(restrict[1]);
+                    if ((px == pu && py == pv) || (px == pv && py == pu)) {
+                        check = false;
+                        break;
+                    }
+                }
+                if (check) {
+                    dsu.union(px, py);
+                    res[i] = true;
+                }
+            } else
+                res[i] = true;
+        }
 
+        return res;
+    }
+
+    static class UnionFind {
+        private final int[] parent;
+        private final int[] rank;
+        UnionFind(int n) {
+            parent = new int[n];
+            rank = new int[n];
+            for (int i = 0; i < n; i++)
+                parent[i] = i;
+        }
+//        path compression
+        int find(int i) {
+            if (parent[i] != i)
+                parent[i] = find(parent[i]);
+            return parent[i];
+        }
+
+        void union(int x, int y) {
+            int rootX = find(x);
+            int rootY = find(y);
+            if (rootX != rootY) {
+                if (rank[rootX] > rank[rootY])
+                    parent[rootY] = rootX;
+                else if (rank[rootX] < rank[rootY])
+                    parent[rootX] = rootY;
+                else {
+                    parent[rootY] = rootX;
+                    rank[rootX]++;
+                }
+            }
+        }
     }
 }
 
@@ -57,4 +115,13 @@ xi != yi
 requests[j].length == 2
 0 <= uj, vj <= n - 1
 uj != vj
+ */
+
+/*
+Time Complexity: (n + q.m.alpha(n))
+Let n be the number of people, m be the length of restrictions, q be the length of requests, and α(alpha) be the
+inverse Ackermann function, which represents the amortized time complexity of a union-find operation with path
+compression and union by rank.
+Initializing the union-find structure takes O(n) time. For each of the q requests, in the worst case we iterate
+through all m restrictions and perform find operations, which take O(α(n)) time each.
  */
