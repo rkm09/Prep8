@@ -104,3 +104,16 @@ Time Complexity:
 O((n + m).alpha(n) + NlogN), which simplifies to O(n log n) for n, m < 10^5, where alpha(n) is the inverse Ackermann
 function. Each of the n characters is pushed into and popped from a min-heap once ($\sum k_c \log k_c <= n log n).
  */
+
+/*
+To get the lexicographically smallest string, treat index swaps as connected components in a graph:
+If index a can swap with b and b can swap with c, then {a, b, c} form one connected component.
+Any character inside a connected component can reach any index inside that same component through a sequence of swaps.
+Therefore, within each connected component, place the smallest character at the smallest index, the next smallest at
+the next index, and so on.
+Because iterating i from 0 to n - 1 naturally visits the indices of every connected component in ascending order,
+we can:
+Group indices into connected components using Disjoint Set Union (Union-Find) with path compression and union by size.
+Store each component's characters in a min-heap (PriorityQueue<Character>) keyed by component root.
+Iterate i from 0 to n - 1, look up i's component root, and poll the smallest remaining character for result[i].
+ */
