@@ -13,6 +13,7 @@ public class MinBuckets2096 {
             if (hamsters.charAt(i) == 'H') {
                 if (i + 1 < n && hamsters.charAt(i + 1) == '.') {
                     ans++;
+//                    skip next two positions
                     i += 2;
                 } else if (i - 1 >= 0 && hamsters.charAt(i - 1) == '.')
                     ans++;
