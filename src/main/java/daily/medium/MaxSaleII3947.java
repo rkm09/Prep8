@@ -7,7 +7,7 @@ public class MaxSaleII3947 {
     }
 
     public static int maximumSaleItems(int[][] items, int budget) {
-
+        return 0;
     }
 }
 
