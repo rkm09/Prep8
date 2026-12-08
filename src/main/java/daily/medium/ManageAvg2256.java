@@ -6,8 +6,35 @@ public class ManageAvg2256 {
         System.out.println(minimumAverageDifference(nums));
     }
 
-//    prefix sum; time: O(n), space: O(n)
+//    prefix sum; time: O(n), space: O(1)
     public static int minimumAverageDifference(int[] nums) {
+        int n = nums.length, res = -1;
+        long totalSum = 0;
+        for (int num : nums)
+            totalSum += num;
+
+        long minDiff = Long.MAX_VALUE, prefixSum = 0;
+        for (int i = 0; i < n; i++) {
+            prefixSum += nums[i];
+            long leftAvg = prefixSum / (i + 1);
+            long rightAvg = 0;
+            if (i < n - 1) {
+                long suffixSum = totalSum - prefixSum;
+                rightAvg = suffixSum / (n - 1 - i);
+            }
+            long diff = Math.abs(leftAvg - rightAvg);
+            if (diff < minDiff) {
+                minDiff = diff;
+                res = i;
+            }
+        }
+
+        return res;
+    }
+
+//    prefix sum; time: O(n), space: O(n)
+//    note: if you use int here, it will lead to integer overflow in prefix sum calculation 10^5 * 10^5 = 10^10
+    public static int minimumAverageDifference1(int[] nums) {
         int n = nums.length, minAvg = Integer.MAX_VALUE, res = -1;
         long[] prefSum = new long[n];
         prefSum[0] = nums[0];
