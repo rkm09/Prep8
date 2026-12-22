@@ -11,7 +11,6 @@ public class MinCost3500 {
         return 0;
     }
 }
-
 /*
 You are given two integer arrays, nums and cost, of the same size, and an integer k.
 You can divide nums into subarrays. The cost of the ith subarray consisting of elements nums[l..r] is:
